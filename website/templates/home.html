@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AI Pneumonia Detection{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <div class="animate__animated animate__fadeInLeft">
+                    <h1 class="display-4 fw-bold mb-4">
+                        AI-Powered Pneumonia Detection
+                    </h1>
+                    <p class="lead mb-4 text-gray-100">
+                        Revolutionizing medical diagnosis with advanced deep learning models. 
+                        Upload chest X-ray images and get instant, accurate pneumonia detection 
+                        powered by state-of-the-art neural networks.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{{ url_for('views.predict') }}" class="btn btn-light btn-lg px-4 py-3 fw-bold">
+                            <i class="fas fa-upload me-2"></i>
+                            Start Diagnosis
+                        </a>
+                        <a href="{{ url_for('views.methodology') }}" class="btn btn-outline-light btn-lg px-4 py-3">
+                            <i class="fas fa-brain me-2"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center animate__animated animate__fadeInRight">
+                    <div class="position-relative">
+                        <img src="./static/images/pneumonia_home.webp"  
+     alt="Chest X-ray" class="img-fluid rounded-lg shadow-lg">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-opacity-10 rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">Why Choose PneumoAI?</h2>
+                <p class="lead text-gray-600">
+                    Our advanced AI system leverages multiple deep learning architectures to provide 
+                    accurate and reliable pneumonia detection from chest X-ray images.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-bolt text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Lightning Fast</h4>
+                        <p class="text-gray-600">
+                            Get results in seconds with our optimized CNN model that achieved 
+                            the highest accuracy in our testing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-bullseye text-success fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">High Accuracy</h4>
+                        <p class="text-gray-600">
+                            Our CNN model outperformed other architectures including ResNet, 
+                            VGG16, and EfficientNet in accuracy metrics.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-shield-alt text-info fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Secure & Private</h4>
+                        <p class="text-gray-600">
+                            Your medical images are processed securely and never stored. 
+                            Complete privacy and confidentiality guaranteed.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Models Overview Section -->
+<section class="py-5 bg-gray-50">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">Our AI Models</h2>
+                <p class="lead text-gray-600">
+                    We tested multiple state-of-the-art deep learning architectures to find the best performing model.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100 border-start border-5 border-success">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-crown text-success fs-3 me-3"></i>
+                            <div>
+                                <h4 class="fw-bold mb-1 text-success">CNN (Best Performer)</h4>
+                                <span class="badge bg-success">Highest Accuracy</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">
+                            Our custom Convolutional Neural Network achieved the highest accuracy 
+                            and is currently used for all predictions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Other Tested Models</h5>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="bg-light rounded p-3 text-center">
+                                    <i class="fas fa-network-wired text-primary mb-2"></i>
+                                    <div class="fw-semibold small">MLP</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-light rounded p-3 text-center">
+                                    <i class="fas fa-microchip text-primary mb-2"></i>
+                                    <div class="fw-semibold small">EfficientNet</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-light rounded p-3 text-center">
+                                    <i class="fas fa-mobile-alt text-primary mb-2"></i>
+                                    <div class="fw-semibold small">MobileNetV2</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-light rounded p-3 text-center">
+                                    <i class="fas fa-layer-group text-primary mb-2"></i>
+                                    <div class="fw-semibold small">VGG16</div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="bg-light rounded p-3 text-center">
+                                    <i class="fas fa-project-diagram text-primary mb-2"></i>
+                                    <div class="fw-semibold small">ResNet</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">How It Works</h2>
+                <p class="lead text-gray-600">
+                    Simple, fast, and accurate pneumonia detection in just three steps.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">1</div>
+                    <h4 class="fw-bold mb-3">Upload X-ray</h4>
+                    <p class="text-gray-600">
+                        Upload a chest X-ray image in common formats (JPEG, PNG). 
+                        Our system accepts high-quality medical images.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">2</div>
+                    <h4 class="fw-bold mb-3">AI Analysis</h4>
+                    <p class="text-gray-600">
+                        Our trained CNN model analyzes the image using advanced 
+                        computer vision techniques and pattern recognition.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">3</div>
+                    <h4 class="fw-bold mb-3">Get Results</h4>
+                    <p class="text-gray-600">
+                        Receive instant results with confidence scores and 
+                        detailed analysis to assist in medical decision-making.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ url_for('views.predict') }}" class="btn btn-custom btn-lg">
+                <i class="fas fa-play me-2"></i>
+                Try It Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="gradient-bg text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to Get Started?</h2>
+                <p class="lead mb-4">
+                    Join healthcare professionals worldwide who trust our AI-powered 
+                    pneumonia detection system for accurate and reliable results.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('auth.signup') }}" class="btn btn-light btn-lg px-4 py-3">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Create Account
+                    </a>
+                    <a href="{{ url_for('views.about') }}" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

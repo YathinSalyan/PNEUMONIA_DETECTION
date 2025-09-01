@@ -1,0 +1,611 @@
+{% extends "base.html" %}
+
+{% block title %}Predict - AI Pneumonia Detection{% endblock %}
+
+{% block content %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<section class="gradient-bg text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">AI Pneumonia Detection</h1>
+                <p class="lead">
+                    Upload a chest X-ray image and get instant pneumonia detection results
+                    powered by our award-winning CNN model.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                style="width: 80px; height: 80px;">
+                                <i class="fas fa-upload text-primary fs-2"></i>
+                            </div>
+                            <h2 class="fw-bold text-gray-800 mb-2">Upload Chest X-ray</h2>
+                            <p class="text-gray-600">Select a high-quality chest X-ray image for analysis</p>
+                        </div>
+                        
+
+                        <form id="uploadForm" method="POST" enctype="multipart/form-data" action="/predict">
+                            <div class="mb-4">
+                                <div id="dropZone"
+                                    class="border-2 border-dashed border-gray-300 rounded-lg p-5 text-center position-relative"
+                                    style="min-height: 200px; transition: all 0.3s ease;">
+                                    <div id="uploadContent">
+                                        <i class="fas fa-cloud-upload-alt text-gray-400 fs-1 mb-3"></i>
+                                        <h4 class="fw-bold text-gray-600 mb-2">Drag & Drop Your X-ray Here</h4>
+                                        <p class="text-gray-500 mb-3">or</p>
+                                        <button type="button" class="btn btn-outline-primary"
+                                            onclick="document.getElementById('fileInput').click()">
+                                            <i class="fas fa-folder-open me-2"></i>
+                                            Choose File
+                                        </button>
+                                        <p class="text-gray-400 small mt-3 mb-0">
+                                            Supported formats: JPEG, PNG, DICOM<br>
+                                            Maximum file size: 10MB
+                                        </p>
+                                    </div>
+
+                                    <div id="previewArea" class="d-none">
+                                        <img id="imagePreview" class="img-fluid rounded" style="max-height: 300px;"
+                                            alt="X-ray Preview">
+                                        <div class="mt-3">
+                                            <p id="fileName" class="fw-semibold mb-1"></p>
+                                            <p id="fileSize" class="text-gray-500 small mb-0"></p>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary mt-2"
+                                                onclick="removeFile()">
+                                                <i class="fas fa-times me-1"></i> Remove
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="file" id="fileInput" name="file" accept="image/*,.dcm" class="d-none" required>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" id="analyzeBtn" class="btn btn-custom btn-lg px-5">
+                                    <span id="btnText">
+                                        <i class="fas fa-brain me-2"></i>
+                                        Analyze X-ray
+                                    </span>
+                                    <span id="btnLoading" class="d-none">
+                                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                        Analyzing...
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="resultsSection" class="py-5 bg-gray-50 d-none">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold text-gray-800 mb-2">Analysis Results</h2>
+                            <p class="text-gray-600">AI-powered pneumonia detection results</p>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-lg-6">
+                                <div class="card border-0 bg-light h-100">
+                                    <div class="card-body p-4 text-center">
+                                        <h5 class="fw-bold mb-3">Uploaded X-ray</h5>
+                                        <img id="resultImage" class="img-fluid rounded shadow-sm"
+                                            style="max-height: 300px;" alt="Analyzed X-ray">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card border-0 h-100" id="resultCard">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div id="resultIcon" class="rounded-circle p-3 me-3"
+                                                style="width: 60px; height: 60px;">
+                                                <i class="fs-3 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 id="resultTitle" class="fw-bold mb-1"></h3>
+                                                <p id="resultSubtitle" class="mb-0 text-gray-600"></p>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="fw-semibold">Confidence Score:</span>
+                                                <span id="confidenceText" class="fw-bold"></span>
+                                            </div>
+                                            <div class="progress" style="height: 10px;">
+                                                <div id="confidenceBar" class="progress-bar" role="progressbar"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="recommendationSection" class="mt-4">
+                                            <h6 class="fw-bold mb-2">
+                                                <i class="fas fa-notes-medical text-info me-2"></i>
+                                                Recommendations
+                                            </h6>
+                                            <p id="recommendationText" class="text-gray-700 small mb-0"></p>
+                                        </div>
+
+                                        <div class="bg-light rounded p-3 mb-3">
+                                            <h6 class="fw-bold mb-2">
+                                                <i class="fas fa-brain text-primary me-2"></i>
+                                                Model Information
+                                            </h6>
+                                            <div class="row g-2 small">
+                                                <div class="col-6">
+                                                    <strong>Architecture:</strong> CNN
+                                                </div>
+                                                <div class="col-6">
+                                                    <strong>Accuracy:</strong> 95.2%
+                                                </div>
+                                                <div class="col-6">
+                                                    <strong>Framework:</strong> TensorFlow
+                                                </div>
+                                                <div class="col-6">
+                                                    <strong>Processing:</strong> &lt; 2s
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="alert alert-warning border-0 small">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            <strong>Medical Disclaimer:</strong> This AI analysis is for screening
+                                            purposes only.
+                                            Please consult with a qualified healthcare professional for final diagnosis
+                                            and treatment.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-outline-primary me-3" onclick="analyzeAnother()">
+                                <i class="fas fa-plus me-2"></i>
+                                Analyze Another
+                            </button>
+                            <button type="button" class="btn btn-success" onclick="downloadReport()">
+                                <i class="fas fa-download me-2"></i>
+                                Download Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">How Our AI Works</h2>
+                <p class="lead text-gray-600">
+                    Understanding the process behind our pneumonia detection system.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold"
+                        style="width: 60px; height: 60px;">1</div>
+                    <h5 class="fw-bold mb-3">Image Processing</h5>
+                    <p class="text-gray-600 small">
+                        The uploaded X-ray is preprocessed, normalized, and resized to match our model's input
+                        requirements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold"
+                        style="width: 60px; height: 60px;">2</div>
+                    <h5 class="fw-bold mb-3">Feature Extraction</h5>
+                    <p class="text-gray-600 small">
+                        Our CNN model extracts relevant features from the X-ray image using multiple convolutional
+                        layers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold"
+                        style="width: 60px; height: 60px;">3</div>
+                    <h5 class="fw-bold mb-3">Pattern Recognition</h5>
+                    <p class="text-gray-600 small">
+                        The model analyzes patterns associated with pneumonia indicators in chest X-ray images.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold"
+                        style="width: 60px; height: 60px;">4</div>
+                    <h5 class="fw-bold mb-3">Prediction</h5>
+                    <p class="text-gray-600 small">
+                        Final classification with confidence score indicating the likelihood of pneumonia presence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-gray-50">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="fw-bold text-center mb-4">
+                            <i class="fas fa-info-circle text-info me-2"></i>
+                            Usage Guidelines
+                        </h3>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-success mb-3">
+                                    <i class="fas fa-check-circle me-2"></i>Best Practices
+                                </h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-success me-2"></i>Use
+                                        high-resolution X-ray images</li>
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-success me-2"></i>Ensure proper
+                                        positioning (PA or AP view)</li>
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-success me-2"></i>Good contrast
+                                        and minimal artifacts</li>
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-success me-2"></i>Recent X-rays
+                                        for accurate analysis</li>
+                                </ul>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-warning mb-3">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Important Notes
+                                </h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-warning me-2"></i>This is a
+                                        screening tool, not diagnostic</li>
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-warning me-2"></i>Always consult
+                                        healthcare professionals</li>
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-warning me-2"></i>Not suitable
+                                        for emergency cases</li>
+                                    <li class="mb-2"><i class="fas fa-arrow-right text-warning me-2"></i>Results may
+                                        vary based on image quality</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // File upload functionality
+    let selectedFile = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        // Drag and drop functionality
+        dropZone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            this.classList.add('border-primary', 'bg-primary', 'bg-opacity-10');
+        });
+
+        dropZone.addEventListener('dragleave', function (e) {
+            e.preventDefault();
+            this.classList.remove('border-primary', 'bg-primary', 'bg-opacity-10');
+        });
+
+        dropZone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            this.classList.remove('border-primary', 'bg-primary', 'bg-opacity-10');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', function (e) {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        // Form submission
+        uploadForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent default form submission
+            if (selectedFile) {
+                analyzeImage(); // Call your analysis function
+            }
+        });
+
+        // Initialize button disabled state on page load if no file is selected
+        // This should be inside DOMContentLoaded to ensure the button exists
+        if (!selectedFile) {
+            analyzeBtn.disabled = true; // Use analyzeBtn directly, as it's already defined
+        }
+    });
+
+
+    function analyzeImage() {
+        const file = document.getElementById('fileInput').files[0];
+
+        if (!file) {
+            alert('Please select an image before predicting.');
+            return;
+        }
+
+        // Show loading state
+        document.getElementById('btnText').classList.add('d-none');
+        document.getElementById('btnLoading').classList.remove('d-none');
+        document.getElementById('analyzeBtn').disabled = true;
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        fetch('/predict', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const contentType = response.headers.get("content-type");
+                if (contentType && contentType.indexOf("application/json") !== -1) {
+                    return response.json();
+                } else {
+                    // If the response is not JSON, try to read it as text for more detailed error
+                    return response.text().then(text => {
+                        throw new TypeError(`Oops, we didn't get JSON! Server response: ${text}`);
+                    });
+                }
+            })
+            .then(data => {
+                // Hide loading state
+                document.getElementById('btnText').classList.remove('d-none');
+                document.getElementById('btnLoading').classList.add('d-none');
+                document.getElementById('analyzeBtn').disabled = false;
+
+                // Show results section
+                document.getElementById('resultsSection').classList.remove('d-none');
+
+                // Set result image - Use the image_path from the backend if available, otherwise fallback to local preview
+                const resultImage = document.getElementById('resultImage');
+                if (data.image_path) {
+                    resultImage.src = data.image_path; // Use the path from the server
+                } else {
+                    resultImage.src = document.getElementById('imagePreview').src; // Fallback to local preview
+                }
+
+
+                // Configure result display
+                const resultCard = document.getElementById('resultCard');
+                const resultIcon = document.getElementById('resultIcon');
+                const resultTitle = document.getElementById('resultTitle');
+                const resultSubtitle = document.getElementById('resultSubtitle');
+                const confidenceText = document.getElementById('confidenceText');
+                const confidenceBar = document.getElementById('confidenceBar');
+                const recommendationText = document.getElementById("recommendationText");
+
+                const confidence = Math.round(data.confidence * 100);
+
+                // Clear previous result styling
+                resultCard.classList.remove('border-danger', 'border-success');
+                resultIcon.classList.remove('bg-danger', 'bg-success');
+                resultTitle.classList.remove('text-danger', 'text-success');
+                confidenceBar.classList.remove('bg-danger', 'bg-success');
+
+                console.log(data.prediction)
+
+                if (data.prediction === 'PNEUMONIA') {
+                    resultCard.classList.add('border-danger');
+                    resultIcon.classList.add('bg-danger');
+                    resultIcon.innerHTML = '<i class="fas fa-exclamation-triangle fs-3 text-white"></i>';
+                    resultTitle.textContent = 'Pneumonia Detected';
+                    resultTitle.classList.add('text-danger');
+                    resultSubtitle.textContent = 'Potential pneumonia indicators found';
+                    confidenceBar.classList.add('bg-danger');
+                    recommendationText.textContent = "We recommend visiting a certified medical professional for further evaluation and treatment. Follow up with a chest specialist and consider additional diagnostic tests such as blood tests or a CT scan if symptoms persist.";
+
+                } else {
+                    resultCard.classList.add('border-success');
+                    resultIcon.classList.add('bg-success');
+                    resultIcon.innerHTML = '<i class="fas fa-check fs-3 text-white"></i>';
+                    resultTitle.textContent = 'Normal';
+                    resultTitle.classList.add('text-success');
+                    resultSubtitle.textContent = 'No pneumonia indicators detected';
+                    confidenceBar.classList.add('bg-success');
+                    recommendationText.textContent = "No pneumonia indicators were detected. However, if you are experiencing symptoms like cough, fever, or chest pain, it's still advisable to consult a healthcare provider.";
+                }
+
+                confidenceText.textContent = confidence + '%';
+                confidenceBar.style.width = confidence + '%';
+
+                // Scroll to results
+                document.getElementById('resultsSection').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during analysis. Please try again. ' + error.message);
+                // Reset button state and hide loading on error
+                document.getElementById('btnText').classList.remove('d-none');
+                document.getElementById('btnLoading').classList.add('d-none');
+                document.getElementById('analyzeBtn').disabled = false;
+            });
+    }
+
+    function handleFileSelect(file) {
+        // Validate file type
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'application/dicom'];
+        // Ensure DICOM files are handled correctly even if their MIME type isn't perfectly set
+        const isDicom = file.name.toLowerCase().endsWith('.dcm');
+
+        if (!allowedTypes.includes(file.type) && !isDicom) {
+            alert('Please select a valid image file (JPEG, PNG, DICOM)');
+            document.getElementById('fileInput').value = ''; // Clear the input
+            selectedFile = null;
+            document.getElementById('analyzeBtn').disabled = true;
+            return;
+        }
+
+        // Validate file size (10MB limit)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('File size must be less than 10MB');
+            document.getElementById('fileInput').value = ''; // Clear the input
+            selectedFile = null;
+            document.getElementById('analyzeBtn').disabled = true;
+            return;
+        }
+
+        selectedFile = file;
+
+        // Show preview
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            document.getElementById('imagePreview').src = e.target.result;
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            document.getElementById("resultImage").src = e.target.result;
+
+            document.getElementById('uploadContent').classList.add('d-none');
+            document.getElementById('previewArea').classList.remove('d-none');
+            document.getElementById('analyzeBtn').disabled = false; // Enable analyze button when a file is selected
+        };
+        // For DICOM files, FileReader.readAsDataURL might not render correctly in <img> tags.
+        // For web display, often a separate library like `cornerstonejs` or server-side image conversion is used.
+        // For now, we'll proceed, but be aware it might not display DICOMs perfectly in the browser without extra steps.
+        reader.readAsDataURL(file);
+    }
+
+    function removeFile() {
+        selectedFile = null;
+        document.getElementById('fileInput').value = '';
+        document.getElementById('uploadContent').classList.remove('d-none');
+        document.getElementById('previewArea').classList.add('d-none');
+        document.getElementById('analyzeBtn').disabled = true; // Disable analyze button when no file is selected
+        document.getElementById('resultsSection').classList.add('d-none'); // Hide results when removing file
+        
+        // Reset analysis text and styles
+        document.getElementById('resultCard').classList.remove('border-danger', 'border-success');
+        document.getElementById('resultIcon').classList.remove('bg-danger', 'bg-success');
+        document.getElementById('resultIcon').innerHTML = '<i class="fs-3 text-white"></i>'; // Clear icon
+        document.getElementById('resultTitle').textContent = ''; // Clear title
+        document.getElementById('resultTitle').classList.remove('text-danger', 'text-success');
+        document.getElementById('resultSubtitle').textContent = ''; // Clear subtitle
+        document.getElementById('confidenceText').textContent = ''; // Clear confidence text
+        document.getElementById('confidenceBar').style.width = '0%'; // Reset confidence bar width
+        document.getElementById('confidenceBar').classList.remove('bg-danger', 'bg-success');
+        document.getElementById("recommendationText").textContent = "";
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function analyzeAnother() {
+        // Reset form and hide results
+        removeFile(); // This already handles most of the resets
+        
+        // Scroll to upload section
+        document.querySelector('.py-5.bg-white').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+async function downloadReport() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const prediction = document.getElementById("resultTitle").textContent || "N/A";
+    const subtitle = document.getElementById("resultSubtitle").textContent || "N/A";
+    const confidence = document.getElementById("confidenceText").textContent || "N/A";
+
+    const architecture = "CNN";
+    const accuracy = "95.2%";
+    const framework = "TensorFlow";
+    const time = "< 2s";
+
+    doc.setFontSize(18);
+    doc.text("AI Pneumonia Detection Report", 20, 20);
+
+    doc.setFontSize(14);
+    doc.text(`Prediction: ${prediction}`, 20, 40);
+    doc.text(`Details: ${subtitle}`, 20, 50);
+    doc.text(`Confidence: ${confidence}`, 20, 60);
+
+    doc.text("Model Information", 20, 80);
+    doc.setFontSize(12);
+    doc.text(`Architecture: ${architecture}`, 20, 90);
+    doc.text(`Accuracy: ${accuracy}`, 20, 100);
+    doc.text(`Framework: ${framework}`, 20, 110);
+    doc.text(`Inference Time: ${time}`, 20, 120);
+
+    doc.setFontSize(10);
+    doc.text(
+        "Disclaimer: This AI-based analysis is for screening purposes only.\nPlease consult a medical professional for a final diagnosis.",
+        20,
+        140
+    );
+
+    // Safely embed the image (only if it's a base64 data URL)
+    const image = document.getElementById("imagePreview");
+    if (image && image.src && image.src.startsWith("data:image")) {
+        try {
+            doc.setFontSize(14);
+            doc.text("X-ray Image:", 20, 160);
+            doc.addImage(image.src, "JPEG", 20, 165, 160, 90); // adjust size if needed
+        } catch (err) {
+            alert("Image couldn't be added to the PDF. Format might not be supported.");
+            console.error("addImage error:", err);
+        }
+    } else {
+        alert("No valid preview image found. Please upload an image before downloading the report.");
+    }
+
+    doc.save("pneumonia_analysis_report.pdf");
+}
+</script>
+{% endblock %}

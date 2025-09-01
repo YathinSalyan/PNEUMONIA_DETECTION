@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}About - AI Pneumonia Detection{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">About PneumoAI</h1>
+                <p class="lead">
+                    Advancing medical diagnosis through artificial intelligence and deep learning technologies.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">Our Mission</h2>
+                <p class="lead text-gray-600 mb-4">
+                    To revolutionize medical imaging diagnosis by providing accessible, accurate, 
+                    and instant pneumonia detection through advanced artificial intelligence.
+                </p>
+                <p class="text-gray-600 mb-4">
+                    Pneumonia is a leading cause of death worldwide, particularly among vulnerable 
+                    populations. Early and accurate diagnosis is crucial for effective treatment. 
+                    Our AI-powered system aims to assist healthcare professionals in making faster, 
+                    more accurate diagnoses, ultimately saving lives and improving patient outcomes.
+                </p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success fs-4 me-3"></i>
+                            <span class="fw-semibold">Fast Diagnosis</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success fs-4 me-3"></i>
+                            <span class="fw-semibold">High Accuracy</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success fs-4 me-3"></i>
+                            <span class="fw-semibold">Accessible Technology</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success fs-4 me-3"></i>
+                            <span class="fw-semibold">Medical Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="./static/images/pexels-shvetsa-4226214.jpg" 
+                         alt="Medical AI" class="img-fluid rounded-lg shadow-lg">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-opacity-10 rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Section -->
+<section class="py-5 bg-gray-50">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">Our Technology</h2>
+                <p class="lead text-gray-600">
+                    Built with cutting-edge deep learning frameworks and optimized for medical imaging analysis.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fab fa-python text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">TensorFlow</h4>
+                        <p class="text-gray-600">
+                            Powered by Google's TensorFlow framework for robust machine learning model development and deployment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-server text-success fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Flask Backend</h4>
+                        <p class="text-gray-600">
+                            Lightweight and efficient Flask web framework ensuring fast response times and reliable service.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-brain text-info fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Deep Learning</h4>
+                        <p class="text-gray-600">
+                            Advanced neural networks trained on thousands of chest X-ray images for accurate pattern recognition.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Development Process Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">Development Process</h2>
+                <p class="lead text-gray-600">
+                    Our systematic approach to creating the most accurate pneumonia detection model.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 60px; height: 60px;">1</div>
+                    <h5 class="fw-bold mb-3">Data Collection</h5>
+                    <p class="text-gray-600 small">
+                        Gathered thousands of high-quality chest X-ray images from medical databases and hospitals.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 60px; height: 60px;">2</div>
+                    <h5 class="fw-bold mb-3">Model Testing</h5>
+                    <p class="text-gray-600 small">
+                        Tested six different architectures: CNN, MLP, EfficientNet, MobileNetV2, VGG16, and ResNet.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 60px; height: 60px;">3</div>
+                    <h5 class="fw-bold mb-3">Optimization</h5>
+                    <p class="text-gray-600 small">
+                        Fine-tuned hyperparameters and optimized the best-performing CNN model for production use.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white fw-bold" 
+                         style="width: 60px; height: 60px;">4</div>
+                    <h5 class="fw-bold mb-3">Deployment</h5>
+                    <p class="text-gray-600 small">
+                        Deployed the final model with a user-friendly interface for healthcare professionals.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-5 bg-gray-50">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold text-gray-800 mb-4">Our Commitment</h2>
+                <p class="lead text-gray-600">
+                    Dedicated to advancing healthcare through responsible AI development and continuous improvement.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-user-md text-primary fs-1 mb-3"></i>
+                        <h4 class="fw-bold mb-3">Medical Expertise</h4>
+                        <p class="text-gray-600">
+                            Collaborating with medical professionals to ensure clinical accuracy and relevance in our AI models.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-shield-alt text-success fs-1 mb-3"></i>
+                        <h4 class="fw-bold mb-3">Data Privacy</h4>
+                        <p class="text-gray-600">
+                            Implementing the highest standards of data protection and privacy to safeguard patient information.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-chart-line text-info fs-1 mb-3"></i>
+                        <h4 class="fw-bold mb-3">Continuous Learning</h4>
+                        <p class="text-gray-600">
+                            Constantly improving our models with new data and feedback to maintain cutting-edge accuracy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="border-end">
+                    <h2 class="display-4 fw-bold text-primary mb-2">95%</h2>
+                    <p class="text-gray-600 fw-semibold">Accuracy Rate</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="border-end">
+                    <h2 class="display-4 fw-bold text-success mb-2">10K+</h2>
+                    <p class="text-gray-600 fw-semibold">Images Analyzed</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="border-end">
+                    <h2 class="display-4 fw-bold text-info mb-2">6</h2>
+                    <p class="text-gray-600 fw-semibold">Models Tested</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <h2 class="display-4 fw-bold text-warning mb-2">24/7</h2>
+                <p class="text-gray-600 fw-semibold">Available</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="gradient-bg text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to Experience PneumoAI?</h2>
+                <p class="lead mb-4">
+                    Join the future of medical diagnosis with our AI-powered pneumonia detection system.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('views.predict') }}" class="btn btn-light btn-lg px-4 py-3">
+                        <i class="fas fa-play me-2"></i>
+                        Try Demo
+                    </a>
+                    <a href="{{ url_for('views.methodology') }}" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="fas fa-brain me-2"></i>
+                        View Methodology
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
